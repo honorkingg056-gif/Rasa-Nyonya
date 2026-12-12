@@ -1,23 +1,24 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CourierController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 // 1. RUTE HALAMAN UTAMA (LANDING PAGE)
 Route::get('/', function () {
     if (auth()->check()) {
-        return match(auth()->user()->role) {
-            'admin'   => redirect()->route('admin.dashboard'),
+        return match (auth()->user()->role) {
+            'admin' => redirect()->route('admin.dashboard'),
             'courier' => redirect()->route('courier.dashboard'),
-            default   => redirect()->route('customer.catalog'),
+            default => redirect()->route('customer.catalog'),
         };
     }
-    return view('landing');
+
+    return view('Landing');
 })->name('home');
 
 // 2. RUTE AUTENTIKASI (LOGIN, REGISTER, LOGOUT)
@@ -43,7 +44,7 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer
     Route::delete('/keranjang/hapus/{key}', [CartController::class, 'remove'])->name('cart.remove');
     Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout');
     Route::post('/order', [CustomerController::class, 'storeOrder'])->name('order.store');
-    
+
     // Menu Terpisah: Tracking & Riwayat
     Route::get('/tracking', [CustomerController::class, 'tracking'])->name('tracking');
     Route::get('/riwayat', [CustomerController::class, 'history'])->name('history');
@@ -55,7 +56,7 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer
 // 4. RUTE ADMIN DAPUR
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-    
+
     // Kelola Pesanan
     Route::get('/pesanan', [AdminController::class, 'orders'])->name('orders');
     Route::post('/pesanan/{id}/status', [AdminController::class, 'updateOrderStatus'])->name('orders.updateStatus');
@@ -83,11 +84,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware(['auth', 'role:courier'])->prefix('courier')->name('courier.')->group(function () {
     Route::get('/dashboard', [CourierController::class, 'dashboard'])->name('dashboard');
     Route::get('/tugas', [CourierController::class, 'tasks'])->name('tasks');
-    
+
     // Rute OTW & Selesai Upload Bukti
     Route::post('/tugas/{id}/mulai', [CourierController::class, 'updateStatus'])->name('tasks.start');
     Route::post('/tugas/{id}/selesai', [CourierController::class, 'uploadDeliveryProof'])->name('tasks.complete');
-    
+
     Route::get('/riwayat', [CourierController::class, 'history'])->name('history');
 });
 
