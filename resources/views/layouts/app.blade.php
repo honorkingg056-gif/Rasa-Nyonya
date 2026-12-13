@@ -66,14 +66,31 @@
   <div class="flex-grow flex flex-col md:flex-row relative">
     
     <!-- MOBILE TOP BAR -->
-    
+    <div class="md:hidden fixed top-0 left-0 right-0 z-50 bg-brand-coffee text-brand-cream flex items-center justify-between px-4 py-3 shadow-lg border-b border-brand-dark/40">
+      <!-- Hamburger Button -->
+      <button onclick="toggleMobileSidebar()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="Buka Menu">
+        <i class="fa-solid fa-bars text-base"></i>
+      </button>
+
+      <!-- Brand -->
+      <div class="flex items-center gap-2">
+        <img src="{{ asset('assets/logo.jpg') }}" alt="Logo" class="w-7 h-7 rounded-full border border-brand-caramel object-cover shrink-0">
+        <span class="font-serif font-bold text-sm text-white">Rasa Nyonya</span>
+      </div>
+
+      <!-- Logout Mobile -->
+      <button onclick="handleLogout()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-rose-500/80 hover:bg-rose-600 transition" aria-label="Logout">
+        <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
+      </button>
+    </div>
+
 
     <!-- BACKDROP MOBILE SIDEBAR -->
-    <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden"></div>
 
     <!-- SIDEBAR KIRI -->
-    <aside id="appSidebar" class="fixed md:sticky top-0 z-40 h-full md:h-screen w-64 bg-brand-coffee text-brand-cream flex flex-col justify-between transition-transform duration-300 transform -translate-x-full md:translate-x-0 border-r border-brand-dark/30 shadow-xl">
-      <div class="p-6 border-b border-brand-dark/40">
+    <aside id="appSidebar" class="fixed md:sticky top-0 z-40 h-screen w-64 bg-brand-coffee text-brand-cream flex flex-col justify-between transition-transform duration-300 transform -translate-x-full md:translate-x-0 border-r border-brand-dark/30 shadow-xl">
+      <div class="p-6 pt-[72px] md:pt-6 border-b border-brand-dark/40">
         <div class="flex items-center gap-3">
           <!-- Logo pada Sidebar Kiri -->
           <img 
@@ -189,7 +206,7 @@
     </aside>
 
     <!-- MAIN APP CONTENT AREA -->
-    <main class="flex-1 flex flex-col min-w-0 bg-brand-cream/60">
+    <main class="flex-1 flex flex-col min-w-0 bg-brand-cream/60 pt-[52px] md:pt-0">
       
       <!-- SUB-HEADER DESKTOP -->
       <header class="bg-white/80 backdrop-blur-md border-b border-brand-sand/60 px-6 py-3.5 hidden md:flex items-center justify-between sticky top-0 z-20 shadow-xs print:hidden">
