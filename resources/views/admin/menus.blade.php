@@ -102,7 +102,11 @@
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
     @forelse($menus as $menu)
       @php
-        $imgUrl = $menu->image ? (str_starts_with($menu->image, 'http') ? $menu->image : asset('storage/' . $menu->image)) : null;
+        $imgUrl = $menu->image
+            ? (str_starts_with($menu->image, 'data:') ? $menu->image
+                : (str_starts_with($menu->image, 'http') ? $menu->image
+                    : asset('storage/' . $menu->image)))
+            : null;
       @endphp
       <div class="bg-white p-4 rounded-2xl border border-brand-sand shadow-sm space-y-3 flex flex-col justify-between">
         <div class="space-y-2">

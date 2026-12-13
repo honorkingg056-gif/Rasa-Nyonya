@@ -251,9 +251,12 @@ class AdminController extends Controller
             'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        $imagePath = null;
+        $imageData = null;
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('menus', 'public');
+            $file     = $request->file('image');
+            $mime     = $file->getMimeType();
+            $base64   = base64_encode(file_get_contents($file->getRealPath()));
+            $imageData = 'data:' . $mime . ';base64,' . $base64;
         }
 
         Menu::create([
@@ -263,7 +266,7 @@ class AdminController extends Controller
             'price'       => $request->price,
             'min_order'   => $request->min_order,
             'description' => $request->description,
-            'image'       => $imagePath,
+            'image'       => $imageData,
             'is_active'   => 1,
         ]);
 
@@ -297,10 +300,10 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            if ($menu->image && Storage::disk('public')->exists($menu->image)) {
-                Storage::disk('public')->delete($menu->image);
-            }
-            $data['image'] = $request->file('image')->store('menus', 'public');
+            $file          = $request->file('image');
+            $mime          = $file->getMimeType();
+            $base64        = base64_encode(file_get_contents($file->getRealPath()));
+            $data['image'] = 'data:' . $mime . ';base64,' . $base64;
         }
 
         $menu->update($data);

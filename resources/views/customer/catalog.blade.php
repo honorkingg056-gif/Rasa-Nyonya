@@ -64,7 +64,11 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="catalogGrid">
     @forelse($menus as $menu)
       @php
-        $menuImg = $menu->image ? (str_starts_with($menu->image, 'http') ? $menu->image : asset('storage/' . $menu->image)) : null;
+        $menuImg = $menu->image
+            ? (str_starts_with($menu->image, 'data:') ? $menu->image
+                : (str_starts_with($menu->image, 'http') ? $menu->image
+                    : asset('storage/' . $menu->image)))
+            : null;' . $menu->image)) : null;
       @endphp
 
       <div class="menu-item bg-white rounded-3xl p-4 border border-brand-sand hover:shadow-lg transition space-y-3 flex flex-col justify-between" 
