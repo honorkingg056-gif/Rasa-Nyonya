@@ -68,7 +68,7 @@
             ? (str_starts_with($menu->image, 'data:') ? $menu->image
                 : (str_starts_with($menu->image, 'http') ? $menu->image
                     : asset('storage/' . $menu->image)))
-            : null;' . $menu->image)) : null;
+            : null;
       @endphp
 
       <div class="menu-item bg-white rounded-3xl p-4 border border-brand-sand hover:shadow-lg transition space-y-3 flex flex-col justify-between" 
