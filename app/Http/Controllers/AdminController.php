@@ -523,7 +523,8 @@ class AdminController extends Controller
         ]);
 
         $order = Order::findOrFail($id);
-        $path = $request->file('proof_image')->store('payment_proofs', 'public');
+        $proofFile = $request->file('proof_image');
+        $path = 'data:' . $proofFile->getMimeType() . ';base64,' . base64_encode(file_get_contents($proofFile->getRealPath()));
 
         Payment::updateOrCreate(
             ['order_id' => $order->id],
