@@ -105,7 +105,11 @@
           @forelse($orders as $order)
             @php
               $proofFile = optional($order->payment)->proof_image ?? optional($order->payment)->payment_proof;
-              $proofUrl = $proofFile ? (str_starts_with($proofFile, 'http') ? $proofFile : asset('storage/' . $proofFile)) : null;
+              $proofUrl = $proofFile
+                  ? (str_starts_with($proofFile, 'data:') ? $proofFile
+                      : (str_starts_with($proofFile, 'http') ? $proofFile
+                          : asset('storage/' . $proofFile)))
+                  : null;
               
               $adminName = optional($order->admin)->name ?? (optional(auth()->user()->admin)->name ?? 'Admin Rasa Nyonya');
               $receiverName = $order->receiver_name ?: (optional($order->customer)->name ?? '-');

@@ -73,8 +73,10 @@ class CustomerController extends Controller
 
         $orderNumber = 'RN-' . strtoupper(uniqid());
 
-        // Upload bukti pembayaran ke storage/app/public/payment_proofs
-        $proofPath = $request->file('proof_image')->store('payment_proofs', 'public');
+        // Upload bukti pembayaran sebagai base64
+        $proofFile  = $request->file('proof_image');
+        $proofMime  = $proofFile->getMimeType();
+        $proofPath  = 'data:' . $proofMime . ';base64,' . base64_encode(file_get_contents($proofFile->getRealPath()));
 
         try {
             DB::transaction(function () use ($request, $customer, $menu, $unitPrice, $subtotal, $totalAmount, $orderNumber, $proofPath) {
@@ -132,7 +134,8 @@ class CustomerController extends Controller
         ]);
 
         $order = Order::findOrFail($id);
-        $path = $request->file('proof_image')->store('payment_proofs', 'public');
+        $proofFile = $request->file('proof_image');
+        $path = 'data:' . $proofFile->getMimeType() . ';base64,' . base64_encode(file_get_contents($proofFile->getRealPath()));
 
         Payment::updateOrCreate(
             ['order_id' => $order->id],

@@ -62,11 +62,14 @@ class CourierController extends Controller
 
         $delivery = Delivery::findOrFail($id);
 
-        $path = $request->file('delivery_proof')->store('delivery_proofs', 'public');
+        $file           = $request->file('delivery_proof');
+        $mime           = $file->getMimeType();
+        $base64         = base64_encode(file_get_contents($file->getRealPath()));
+        $proofBase64    = 'data:' . $mime . ';base64,' . $base64;
 
-        // Update status delivery menjadi delivered dan simpan path foto ke kolom delivery_proof
+        // Update status delivery menjadi delivered dan simpan base64 foto ke kolom delivery_proof
         $delivery->update([
-            'delivery_proof'  => $path,
+            'delivery_proof'  => $proofBase64,
             'delivery_status' => 'delivered',
             'delivered_at'    => now(),
         ]);

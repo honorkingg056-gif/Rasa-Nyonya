@@ -117,7 +117,8 @@ class CartController extends Controller
 
         $user = Auth::user();
         $customer = $user->customer;
-        $proofPath = $request->file('proof_image')->store('payment_proofs', 'public');
+        $proofFile  = $request->file('proof_image');
+        $proofPath  = 'data:' . $proofFile->getMimeType() . ';base64,' . base64_encode(file_get_contents($proofFile->getRealPath()));
 
         try {
             $orderNumber = '';

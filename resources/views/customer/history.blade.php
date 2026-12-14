@@ -17,7 +17,11 @@
         $firstItem = $order->items->first();
         $delivery = $order->delivery;
         $proofFile = optional($delivery)->delivery_proof;
-        $proofUrl = $proofFile ? (str_starts_with($proofFile, 'http') ? $proofFile : asset('storage/' . $proofFile)) : null;
+        $proofUrl = $proofFile
+            ? (str_starts_with($proofFile, 'data:') ? $proofFile
+                : (str_starts_with($proofFile, 'http') ? $proofFile
+                    : asset('storage/' . $proofFile)))
+            : null;
       @endphp
       <div class="bg-white rounded-3xl p-5 border border-brand-sand shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-sand/50 pb-2.5 text-xs">
