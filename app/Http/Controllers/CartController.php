@@ -48,7 +48,11 @@ class CartController extends Controller
                 'price'     => $price,
                 'qty'       => $qty,
                 'rice_type' => $riceType,
-                'image'     => $menu->image ? (str_starts_with($menu->image, 'http') ? $menu->image : asset('storage/' . $menu->image)) : 'https://placehold.co/400x300/8B4513/FFFFFF?text=Menu',
+                'image'     => $menu->image
+                    ? (str_starts_with($menu->image, 'data:') ? $menu->image
+                        : (str_starts_with($menu->image, 'http') ? $menu->image
+                            : asset('storage/' . $menu->image)))
+                    : 'https://placehold.co/400x300/8B4513/FFFFFF?text=Menu',
             ];
         }
 
