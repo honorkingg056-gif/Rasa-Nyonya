@@ -248,14 +248,14 @@ class AdminController extends Controller
             'price'       => 'required|numeric|min:0',
             'min_order'   => 'required|integer|min:1',
             'description' => 'nullable|string',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
         $imageData = null;
         if ($request->hasFile('image')) {
-            $file     = $request->file('image');
-            $mime     = $file->getMimeType();
-            $base64   = base64_encode(file_get_contents($file->getRealPath()));
+            $file      = $request->file('image');
+            $mime      = $file->getMimeType();
+            $base64    = base64_encode(file_get_contents($file->getRealPath()));
             $imageData = 'data:' . $mime . ';base64,' . $base64;
         }
 
@@ -287,7 +287,7 @@ class AdminController extends Controller
             'price'       => 'required|numeric|min:0',
             'min_order'   => 'required|integer|min:1',
             'description' => 'nullable|string',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
         $data = [
