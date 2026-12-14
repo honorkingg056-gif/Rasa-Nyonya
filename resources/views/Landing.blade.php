@@ -244,7 +244,9 @@
             $rawImage = $menu->image ?? null;
             $menuImageUrl = null;
 
-            if (!empty($rawImage) && filter_var($rawImage, FILTER_VALIDATE_URL)) {
+            if (!empty($rawImage) && str_starts_with($rawImage, 'data:')) {
+                $menuImageUrl = $rawImage;
+            } elseif (!empty($rawImage) && filter_var($rawImage, FILTER_VALIDATE_URL)) {
                 $menuImageUrl = $rawImage;
             } elseif (!empty($rawImage)) {
                 $imagePath = ltrim(str_replace(['public/', 'storage/app/public/'], '', str_replace('\\', '/', trim($rawImage))), '/');
